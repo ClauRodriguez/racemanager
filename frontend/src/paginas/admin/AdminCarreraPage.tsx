@@ -45,7 +45,7 @@ export function AdminCarreraPage() {
         <p className="rm-muted mb-0">{c.circuito ?? ''} · {formatearFecha(c.fechaHora)}</p>
       </div>
 
-      <Pasos estado={c.estado} />
+      <Pasos carrera={c} />
       {aviso && <div className="alert alert-success mb-0">{aviso}</div>}
       {error && <MensajeError mensaje={error} />}
 
@@ -88,9 +88,12 @@ export function AdminCarreraPage() {
   )
 }
 
-function Pasos({ estado }: { estado: CarreraDetalle['estado'] }) {
+function Pasos({ carrera }: { carrera: CarreraDetalle }) {
   const pasos = ['Participantes', 'Cargar JSON', 'Revisar y confirmar', 'Publicar']
-  const actual = estado === 'PROGRAMADA' ? 1 : estado === 'CARGADA' ? 3 : 4
+  const enRevision = carrera.importaciones.some((i) => i.estado === 'PROCESADA')
+  const actual = carrera.estado === 'PROGRAMADA'
+    ? (enRevision ? 2 : carrera.participantes.length > 0 ? 1 : 0)
+    : carrera.estado === 'CARGADA' ? 3 : 4
   return (
     <ol className="d-flex flex-wrap gap-2 list-unstyled mb-0">
       {pasos.map((p, i) => (

@@ -129,3 +129,6 @@ h1, h2, h3, .rm-display {
 .rm-link { color: #fff; text-decoration: none; border-bottom: 1px solid var(--rm-red); }
 .rm-list-link { text-decoration: none; display: block; }
 .rm-list-link:hover .rm-card { border-color: var(--rm-red); }
+
+/* Los hijos de grillas CSS no deben ensancharse por el contenido (tablas en móviles). */
+.d-grid > *, .rm-card, .rm-table-scroll { min-width: 0; }
