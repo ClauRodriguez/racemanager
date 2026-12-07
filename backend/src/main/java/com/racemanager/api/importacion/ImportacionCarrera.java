@@ -39,6 +39,10 @@ public class ImportacionCarrera {
     private LocalDateTime procesadoEn;
     @Column(name = "detalle_json", columnDefinition = "LONGTEXT")
     private String detalleJson;
+    @Column(name = "revisado_por")
+    private Long revisadoPor;
+    @Column(name = "revisado_en")
+    private LocalDateTime revisadoEn;
 
     protected ImportacionCarrera() { }
 
@@ -54,6 +58,25 @@ public class ImportacionCarrera {
         this.procesadoEn = LocalDateTime.now(java.time.Clock.systemUTC());
     }
 
+    /** Revisión del organizador: los resultados se aceptan como oficiales (aún no publicados). */
+    public void confirmar(Long usuarioId, LocalDateTime momento) {
+        revisar(Estado.CONFIRMADA, usuarioId, momento);
+    }
+
+    /** Revisión del organizador: la importación se descarta y no genera resultados. */
+    public void rechazar(Long usuarioId, LocalDateTime momento) {
+        revisar(Estado.RECHAZADA, usuarioId, momento);
+    }
+
+    private void revisar(Estado nuevo, Long usuarioId, LocalDateTime momento) {
+        if (estado != Estado.PROCESADA) {
+            throw new IllegalStateException("Solo se revisa una importación PROCESADA");
+        }
+        this.estado = nuevo;
+        this.revisadoPor = usuarioId;
+        this.revisadoEn = momento;
+    }
+
     public Long getId() { return id; }
     public Long getCarreraId() { return carreraId; }
     public String getNombreArchivo() { return nombreArchivo; }
@@ -62,4 +85,6 @@ public class ImportacionCarrera {
     public Estado getEstado() { return estado; }
     public LocalDateTime getProcesadoEn() { return procesadoEn; }
     public String getDetalleJson() { return detalleJson; }
+    public Long getRevisadoPor() { return revisadoPor; }
+    public LocalDateTime getRevisadoEn() { return revisadoEn; }
 }
