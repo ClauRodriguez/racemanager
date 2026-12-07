@@ -43,8 +43,9 @@ public class ImportacionCarreraService {
     @Transactional
     public ImportacionVista cargar(Long ligaId, Long carreraId, Long usuarioId, MultipartFile archivo) {
         Carrera carrera = validarCarrera(ligaId, carreraId);
-        if (carrera.getEstado() == Carrera.Estado.PUBLICADA ||
-                carrera.getEstado() == Carrera.Estado.CANCELADA) {
+        // Solo se cargan archivos mientras la carrera espera resultados: una carrera CARGADA ya
+        // tiene una importación confirmada y una PUBLICADA o CANCELADA no admite cambios.
+        if (carrera.getEstado() != Carrera.Estado.PROGRAMADA) {
             throw new ImportacionNoPermitidaException("La carrera no admite nuevas importaciones en su estado actual");
         }
         if (archivo == null || archivo.isEmpty()) {
