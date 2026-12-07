@@ -5,6 +5,20 @@
 > los módulos a la vez. Los criterios verificables están en
 > [`criterios-aceptacion.md`](criterios-aceptacion.md).
 
+## 0. Redefinición del producto (MVP v2)
+
+El equipo simplificó el producto tomando como referencia de experiencia (no de código ni de marca)
+los sitios públicos de ligas de simracing: **un organizador administra; el resto consume**.
+
+| Decisión | Implementación |
+|---|---|
+| Un único flujo administrativo | Panel `/admin` para ADMIN o el Manager de cada liga; los roles EQUIPO y PILOTO se conservan en la base pero sin panel propio |
+| Experiencia pública | Inicio, Campeonato (posiciones + calendario), Pilotos, ficha, Resultados y Servidores, sin login |
+| Puntos | Sin reglamento aprobado: puntos **oficiales por resultado** que asigna el organizador al confirmar (`resultado_sesion.puntos`) |
+| Fechas en revisión | Una carrera `CARGADA` figura en el calendario como "En revisión", sin resultados ni puntos |
+| Servidores | Abstracción `EstadoServidorProvider`; sin endpoint real todavía → "Sin datos" (nunca datos ficticios en producción) |
+| Datos de demostración | Campeonato DEMO ficticio y reproducible (`database/demo/`) |
+
 ## 1. Objetivo del MVP
 
 Demostrar **una carrera completa, de principio a fin, con datos reales**: el organizador carga
@@ -104,6 +118,12 @@ Cada iteración termina con algo demostrable. Duración y responsables: **a defi
 | Trabajo en paralelo que se pisa | Conflictos y pérdida de cambios | Branches cortas y Pull Requests | Ver `CONTRIBUTING.md` |
 
 ## 8. Decisiones abiertas para el equipo
+
+> Resueltas en el MVP v2: consulta pública sin login (2); pilotos del archivo no registrados: se
+> registran e inscriben antes de confirmar (4). Parcial (3): el ADMIN inicial se crea por variables
+> de entorno y administra todas las ligas; **el alta de cuentas Manager queda pendiente**.
+> Siguen abiertas: 1, 5 y el reglamento de puntos.
+
 
 1. ¿Un piloto puede no tener equipo o cambiar de equipo entre temporadas? (hoy `equipo_id` es obligatorio).
 2. ¿La consulta de resultados publicados es pública (sin login) o solo para pilotos de la liga?
