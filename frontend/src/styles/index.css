@@ -74,6 +74,44 @@ h1, h2, h3, .rm-display {
   border-radius: var(--rm-radius);
   padding: 1.1rem 1.2rem;
 }
+.rm-server-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 0.9rem;
+  background: linear-gradient(135deg, rgba(225, 6, 0, 0.1), transparent 48%), var(--rm-surface);
+  border-color: #30343b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+.rm-server-card::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: 3px;
+  background: linear-gradient(90deg, var(--rm-red) 0%, var(--rm-red) 32%, transparent 88%);
+}
+.rm-server-card::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 7rem; height: 3.5rem;
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 8px);
+  clip-path: polygon(35% 0, 100% 0, 100% 100%, 0 100%); opacity: 0.35; pointer-events: none;
+}
+.rm-server-card > * { position: relative; z-index: 1; }
+.rm-server-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-top: 0.15rem; }
+.rm-server-kicker {
+  display: flex; align-items: center; gap: 0.4rem; color: var(--rm-red);
+  font: 700 0.7rem var(--rm-font-display); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.rm-server-kicker::before { content: ''; width: 0.75rem; height: 2px; background: currentColor; }
+.rm-server-heading h3 { font-size: clamp(1.35rem, 3vw, 1.65rem); font-weight: 800; }
+.rm-server-details { margin: 0; }
+.rm-server-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0;
+  border-top: 1px solid var(--rm-border); font-size: 0.9rem; }
+.rm-server-row dt { color: var(--rm-muted); font: 500 0.8rem var(--rm-font-display); letter-spacing: 0.06em;
+  text-transform: uppercase; flex: 0 0 5rem; }
+.rm-server-row dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+.rm-server-row .rm-server-count { font-family: var(--rm-font-display); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.rm-server-count strong { color: var(--rm-red); font-weight: 800; }
+.rm-server-count span { color: var(--rm-muted); }
+.rm-server-actions { display: flex; gap: 0.5rem; }
+.rm-server-actions .btn { border-radius: 6px; font-weight: 700; }
+.rm-server-live {
+  flex: 1; text-transform: uppercase; letter-spacing: 0.035em; color: #fff;
+  background: var(--rm-red); border-color: var(--rm-red); box-shadow: 0 3px 12px rgba(225, 6, 0, 0.18);
+}
+.rm-server-live:hover, .rm-server-live:focus-visible { color: #fff; background: #bf0500; border-color: #bf0500; }
 .rm-card-title {
   font-family: var(--rm-font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
   font-size: 0.95rem; color: var(--rm-muted); margin: 0 0 0.8rem; display: flex; align-items: center; gap: 0.5rem;

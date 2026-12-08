@@ -21,6 +21,7 @@ public class FixtureEstadoServidorProvider implements EstadoServidorProvider {
     public EstadoServidor obtenerEstado(ServidorConfigurado servidor) {
         return new EstadoServidor(servidor.id(), servidor.nombre(), EstadoServidor.Disponibilidad.ONLINE,
             "Circuito de prueba", "Práctica", 3, true, EstadoServidor.TipoEvento.PRACTICA,
-            servidor.liveTimingSeguro(), Instant.now(reloj), "FIXTURE_DESARROLLO");
+            "Practice", java.util.List.of(), null,
+            servidor.liveTimingSeguro(), servidor.urlIngresoSeguro(), Instant.now(reloj), "FIXTURE_DESARROLLO");
     }
 }

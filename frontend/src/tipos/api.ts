@@ -110,8 +110,12 @@ export interface EstadoServidor {
   sesionActual: string | null
   pilotosConectados: number | null
   eventoEnCurso: boolean | null
-  tipoEvento: 'PRACTICA' | 'CAMPEONATO' | 'FIN_DE_SEMANA' | 'OTRO' | null
+  tipoEvento: 'PRACTICA' | 'CARRERA' | 'CAMPEONATO' | 'FIN_DE_SEMANA' | 'OTRO' | null
+  modalidad: string | null
+  autos: string[]
+  pilotosMaximos: number | null
   liveTimingUrl: string | null
+  urlIngreso: string | null
   actualizadoEn: string | null
   fuente: string
 }

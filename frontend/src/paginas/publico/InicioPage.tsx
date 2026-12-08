@@ -130,8 +130,8 @@ export function InicioPage() {
           <p className="rm-muted">No hay servidores configurados.</p>
         )}
         <div className="row g-3">
-          {(servidores.datos ?? []).slice(0, 3).map((s) => (
-            <div key={s.id} className="col-md-4"><TarjetaServidor servidor={s} /></div>
+          {(servidores.datos ?? []).slice(0, 3).map((s, indice) => (
+            <div key={s.id} className="col-md-4"><TarjetaServidor servidor={s} numero={indice + 1} /></div>
           ))}
         </div>
       </section>
