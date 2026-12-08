@@ -2,7 +2,7 @@ import { type ChangeEvent, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { admin } from '../../services/admin'
 import type { CarreraDetalle, ImportacionVista, PilotoGestion } from '../../tipos/api'
-import { type FilaRevision, puntosANumero, sugerirPiloto, validarRevision } from '../../utils/asociacion'
+import { type FilaRevision, circuitoCoincide, puntosANumero, sugerirPiloto, validarRevision } from '../../utils/asociacion'
 import { formatearFecha, formatearTiempo, mensajeError } from '../../utils/formato'
 import { useDatos } from '../../utils/useDatos'
 import { Cargando, Estado, MensajeError } from '../../componentes/Estado'
@@ -259,6 +259,12 @@ function Revision({ carrera, vista, alTerminar }:
         <span><span className="rm-muted">Sesión:</span> {r.tipoSesion}</span>
         <span><span className="rm-muted">Vueltas registradas:</span> {r.vueltasRegistradas}</span>
       </div>
+      {!circuitoCoincide(r.circuito, carrera.circuito) && (
+        <div className="alert alert-warning small mb-0" role="alert">
+          El archivo es del circuito «{r.circuito}» y la fecha está programada en «{carrera.circuito}».
+          Verificá que sea el resultado correcto antes de confirmar.
+        </div>
+      )}
       {r.advertencias.length > 0 && (
         <ul className="small text-warning mb-0">
           {r.advertencias.map((a) => <li key={a}>{a}</li>)}

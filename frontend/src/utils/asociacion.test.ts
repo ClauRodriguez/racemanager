@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { puntosANumero, sugerirPiloto, validarRevision } from './asociacion'
+import { circuitoCoincide, puntosANumero, sugerirPiloto, validarRevision } from './asociacion'
 
 const inscriptos = [
   { pilotoId: 1, nombre: 'Tomás Ibarra', nickname: 'TIbarra', equipo: 'A' },
@@ -35,5 +35,23 @@ describe('validarRevision', () => {
   it('convierte puntos con coma decimal', () => {
     expect(puntosANumero('12,5')).toBe(12.5)
     expect(puntosANumero('')).toBeUndefined()
+  })
+})
+
+describe('circuitoCoincide', () => {
+  it('reconoce nombres internos de Assetto Corsa', () => {
+    expect(circuitoCoincide('monza', 'Monza')).toBe(true)
+    expect(circuitoCoincide('ks_nurburgring', 'Nürburgring GP')).toBe(true)
+    expect(circuitoCoincide('spa', 'Spa-Francorchamps')).toBe(true)
+    expect(circuitoCoincide('ks_barcelona', 'Barcelona-Catalunya')).toBe(true)
+  })
+
+  it('advierte cuando el archivo es de otro circuito', () => {
+    expect(circuitoCoincide('monza', 'Imola')).toBe(false)
+  })
+
+  it('no advierte sin datos suficientes', () => {
+    expect(circuitoCoincide('', 'Imola')).toBe(true)
+    expect(circuitoCoincide('monza', null)).toBe(true)
   })
 })

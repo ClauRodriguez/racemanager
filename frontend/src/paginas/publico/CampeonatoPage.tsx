@@ -7,11 +7,11 @@ import { Calendario } from '../../componentes/Calendario'
 
 export function CampeonatoPage() {
   const id = Number(useParams().id)
-  const { datos, cargando, error, recargar } = useDatos(
+  const { datos, cargando, error, noEncontrado, recargar } = useDatos(
     () => Promise.all([publico.campeonato(id), publico.posiciones(id), publico.fechas(id)]), [id])
 
   if (cargando && !datos) return <Cargando />
-  if (error) return <MensajeError mensaje={error} reintentar={recargar} />
+  if (error) return <MensajeError mensaje={error} reintentar={noEncontrado ? undefined : recargar} />
   if (!datos) return null
   const [campeonato, posiciones, fechas] = datos
 

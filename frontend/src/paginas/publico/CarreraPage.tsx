@@ -7,10 +7,10 @@ import { Posicion } from '../../componentes/TablaPosiciones'
 
 export function CarreraPage() {
   const id = Number(useParams().id)
-  const { datos, cargando, error, recargar } = useDatos(() => publico.resultados(id), [id])
+  const { datos, cargando, error, noEncontrado, recargar } = useDatos(() => publico.resultados(id), [id])
 
   if (cargando && !datos) return <Cargando />
-  if (error) return <MensajeError mensaje={error} reintentar={recargar} />
+  if (error) return <MensajeError mensaje={error} reintentar={noEncontrado ? undefined : recargar} />
   if (!datos) return null
 
   return (

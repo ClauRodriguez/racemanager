@@ -46,3 +46,21 @@ export function puntosANumero(texto: string): number | undefined {
   if (texto.trim() === '') return undefined
   return Math.round(Number(texto.replace(',', '.')) * 100) / 100
 }
+
+/** Palabras significativas de un nombre de circuito ("ks_nurburgring" → ["nurburgring"]). */
+function palabrasCircuito(texto: string): string[] {
+  return normalizar(texto).replace(/^ks_/, '').split(/[^a-z0-9]+/).filter((p) => p.length >= 3)
+}
+
+/**
+ * Indica si el circuito del archivo parece corresponder al de la fecha. Es una heurística solo
+ * para advertir al organizador (no bloquea): coincide si comparten alguna palabra significativa.
+ * Sin datos suficientes devuelve true para no generar falsas alarmas.
+ */
+export function circuitoCoincide(circuitoArchivo: string | null | undefined,
+  circuitoFecha: string | null | undefined): boolean {
+  const archivo = palabrasCircuito(circuitoArchivo ?? '')
+  const fecha = palabrasCircuito(circuitoFecha ?? '')
+  if (archivo.length === 0 || fecha.length === 0) return true
+  return archivo.some((a) => fecha.some((f) => f.includes(a) || a.includes(f)))
+}

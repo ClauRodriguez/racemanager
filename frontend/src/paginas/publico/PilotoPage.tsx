@@ -7,10 +7,10 @@ import { Posicion } from '../../componentes/TablaPosiciones'
 
 export function PilotoPage() {
   const id = Number(useParams().id)
-  const { datos: p, cargando, error, recargar } = useDatos(() => publico.piloto(id), [id])
+  const { datos: p, cargando, error, noEncontrado, recargar } = useDatos(() => publico.piloto(id), [id])
 
   if (cargando && !p) return <Cargando />
-  if (error) return <MensajeError mensaje={error} reintentar={recargar} />
+  if (error) return <MensajeError mensaje={error} reintentar={noEncontrado ? undefined : recargar} />
   if (!p) return null
 
   const indicadores = [
