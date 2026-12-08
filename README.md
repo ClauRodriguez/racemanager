@@ -88,6 +88,7 @@ Variables de entorno (Spring Boot **no** lee archivos `.env`):
 | `JWT_EXPIRACION_MINUTOS` | no | Vigencia del token (60) |
 | `CORS_ORIGENES` | no | Orígenes permitidos, separados por coma (`http://localhost:5173`) |
 | `PORT` | no | Puerto HTTP (8080) |
+| `ZONA_HORARIA` | no | Zona de la competencia (`America/Argentina/Buenos_Aires`). La base guarda UTC; fechas de carrera y auditoría se muestran en esta zona |
 | `RACEMANAGER_ADMIN_EMAIL` / `RACEMANAGER_ADMIN_PASSWORD` | no | Crean el primer ADMIN si no existe (contraseña 12-72 caracteres) |
 | `DB_INICIALIZAR` / `DB_CARGAR_DEMO` | no | `true`: crea el esquema en una base vacía / carga DEMO si falta (no destructivo) |
 | `SERVIDORES_PROVEEDOR` + `RACEMANAGER_SERVIDORES_LISTA_0_ID`, `_NOMBRE`, `_URL_LIVE_TIMING` | no | Servidores a mostrar (ver [estado de servidores](docs/servidores/estado-servidores.md)) |

@@ -114,7 +114,7 @@ Cada iteración termina con algo demostrable. Duración y responsables: **a defi
 | Acceso cruzado entre ligas | Exposición o modificación indebida | Rol + pertenencia en cada endpoint | `@ligaAccess` + prueba con dos Managers por endpoint |
 | Importaciones duplicadas o parciales | Resultados incorrectos | Hash, transacción, estados y revisión | Restricciones ya en `schema.sql`; pruebas negativas en iteración 3 |
 | Desajustes entre SQL y entidades JPA | Errores en ejecución | Mapear de a poco y validar | Pasar a `ddl-auto=validate` con prueba contra MySQL |
-| Versiones distintas en cada PC | "En mi máquina anda" | Versiones acordadas + CI | JDK 21, Node 20+, MySQL 8.0.16+; GitHub Actions |
+| Versiones distintas en cada PC | "En mi máquina anda" | Versiones acordadas + CI | JDK 21, Node 22.12+, MySQL 8.0.16+; GitHub Actions |
 | Trabajo en paralelo que se pisa | Conflictos y pérdida de cambios | Branches cortas y Pull Requests | Ver `CONTRIBUTING.md` |
 
 ## 8. Decisiones abiertas para el equipo

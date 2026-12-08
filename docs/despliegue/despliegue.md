@@ -26,6 +26,7 @@
 | `DB_PASSWORD` | `${{MySQL.MYSQLPASSWORD}}` |
 | `JWT_SECRET` | 48+ caracteres aleatorios (`openssl rand -base64 48`) |
 | `JWT_EXPIRACION_MINUTOS` | `60` |
+| `ZONA_HORARIA` | opcional; por defecto `America/Argentina/Buenos_Aires` (la JVM de Railway corre en UTC: sin esta fijación las fechas se verían 3 h corridas) |
 | `CORS_ORIGENES` | `https://<frontend>.vercel.app` (sin barra final; varios separados por coma) |
 | `DB_INICIALIZAR` | `true` (crea el esquema solo si la base está vacía; nunca borra) |
 | `DB_CARGAR_DEMO` | `true` para la demo (carga el campeonato DEMO solo si no existe) |
@@ -41,6 +42,7 @@
 
 1. **Add New → Project** → importar el repositorio.
 2. **Root Directory:** `frontend` · Framework: **Vite** · Build: `npm run build` · Output: `dist`.
+   **Node.js Version:** 22.x o superior (Vitest 5 y Vite 7 lo requieren; es la misma versión del CI).
 3. Variable de entorno: `VITE_API_URL=https://<backend>.up.railway.app/api`.
 4. `frontend/vercel.json` reescribe todas las rutas a `index.html`: `/pilotos/5` o
    `/campeonatos/1` cargan directamente sin 404.
@@ -61,7 +63,19 @@ Manual, desde el frontend desplegado:
       (o un JSON real), revisar, confirmar y publicar.
 - [ ] La carrera aparece en la web pública y la tabla de posiciones suma los puntos.
 
-## 5. Base de datos existente
+## 5. Limitaciones conocidas
+
+- `/api/health` responde `UP` apenas arranca Tomcat; en el primer arranque con `DB_CARGAR_DEMO=true`
+  el campeonato DEMO aparece uno o dos segundos después.
+- Un archivo rechazado no puede volver a cargarse en la misma carrera (la huella SHA-256 es única por
+  carrera, para evitar duplicados). En esta versión no hay forma de reactivar un rechazo desde la
+  interfaz: revisar bien antes de rechazar.
+- Los roles viajan en el JWT: desactivar un usuario corta su acceso cuando vence el token
+  (`JWT_EXPIRACION_MINUTOS`).
+- El estado de servidores usa el proveedor `no-disponible` hasta contar con el endpoint real
+  (ver `docs/servidores/estado-servidores.md`).
+
+## 6. Base de datos existente
 
 `DB_INICIALIZAR` no modifica una base que ya tiene tablas. Para actualizar una base de una versión
 anterior aplicar manualmente, con respaldo previo, las migraciones de `database/migraciones/` que
