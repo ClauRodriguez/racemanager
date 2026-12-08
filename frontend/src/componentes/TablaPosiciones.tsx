@@ -7,7 +7,15 @@ export function Posicion({ valor }: { valor: number | null | undefined }) {
   return <span className={`rm-pos ${valor <= 3 ? `rm-pos-${valor}` : ''}`}>{valor}</span>
 }
 
-export function TablaPosiciones({ filas, limite }: { filas: PosicionCampeonato[]; limite?: number }) {
+export function TablaPosiciones({
+  filas,
+  limite,
+  clasificacionCopas = false,
+}: {
+  filas: PosicionCampeonato[]
+  limite?: number
+  clasificacionCopas?: boolean
+}) {
   const visibles = limite ? filas.slice(0, limite) : filas
   if (visibles.length === 0) return <p className="rm-muted mb-0">Todavía no hay pilotos registrados.</p>
   return (
@@ -20,6 +28,7 @@ export function TablaPosiciones({ filas, limite }: { filas: PosicionCampeonato[]
             <th className="d-none d-sm-table-cell">Equipo</th>
             <th className="num">Pts</th>
             <th className="num">Dif.</th>
+            {clasificacionCopas && <th>Clasificación</th>}
             <th className="num d-none d-md-table-cell">Vic.</th>
             <th className="num d-none d-md-table-cell">Podios</th>
           </tr>
@@ -32,6 +41,13 @@ export function TablaPosiciones({ filas, limite }: { filas: PosicionCampeonato[]
               <td className="d-none d-sm-table-cell rm-muted">{f.equipo ?? '—'}</td>
               <td className="num fw-bold">{formatearPuntos(f.puntos)}</td>
               <td className="num rm-muted">{formatearDiferencia(f.diferencia, f.posicion)}</td>
+              {clasificacionCopas && (
+                <td>
+                  <span className={`rm-cup-badge ${f.posicion <= 12 ? 'rm-cup-gold' : 'rm-cup-silver'}`}>
+                    {f.posicion <= 12 ? 'Copa de Oro' : 'Copa de Plata'}
+                  </span>
+                </td>
+              )}
               <td className="num d-none d-md-table-cell">{f.victorias}</td>
               <td className="num d-none d-md-table-cell">{f.podios}</td>
             </tr>

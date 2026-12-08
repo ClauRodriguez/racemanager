@@ -272,7 +272,8 @@ function Revision({ carrera, vista, alTerminar }:
       )}
       <p className="small mb-0">
         Asociá cada participante del archivo con un piloto inscripto. Las sugerencias por nombre son solo una
-        ayuda: verificalas. Definí la posición oficial y los puntos que otorga el reglamento de la liga.
+        ayuda: verificalas. Una vez aplicadas las sanciones, definí la posición oficial y cargá los puntos definitivos
+        antes de confirmar y publicar la carrera.
       </p>
       <div className="rm-table-scroll">
         <table className="rm-table">
