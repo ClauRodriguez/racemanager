@@ -50,12 +50,12 @@ public class ConfirmacionImportacionService {
     private final VueltaRepository vueltas;
     private final ImportacionCarreraService importacionService;
     private final JsonMapper mapper;
-    private final Clock reloj = Clock.systemUTC();
+    private final Clock reloj;
 
     public ConfirmacionImportacionService(CarreraService carreraService, CarreraRepository carreras,
             CarreraPilotoRepository participantes, ImportacionCarreraRepository importaciones,
             SesionRepository sesiones, ResultadoSesionRepository resultados, VueltaRepository vueltas,
-            ImportacionCarreraService importacionService, JsonMapper mapper) {
+            ImportacionCarreraService importacionService, JsonMapper mapper, Clock reloj) {
         this.carreraService = carreraService;
         this.carreras = carreras;
         this.participantes = participantes;
@@ -65,6 +65,7 @@ public class ConfirmacionImportacionService {
         this.vueltas = vueltas;
         this.importacionService = importacionService;
         this.mapper = mapper;
+        this.reloj = reloj;
     }
 
     @Transactional

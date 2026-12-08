@@ -45,11 +45,11 @@ public class CarreraService {
     private final EquipoRepository equipos;
     private final LigaRepository ligas;
     private final ImportacionCarreraRepository importaciones;
-    private final Clock reloj = Clock.systemUTC();
+    private final Clock reloj;
 
     public CarreraService(CarreraRepository carreras, CarreraPilotoRepository participantes,
             CircuitoRepository circuitos, PilotoRepository pilotos, EquipoRepository equipos,
-            LigaRepository ligas, ImportacionCarreraRepository importaciones) {
+            LigaRepository ligas, ImportacionCarreraRepository importaciones, Clock reloj) {
         this.carreras = carreras;
         this.participantes = participantes;
         this.circuitos = circuitos;
@@ -57,6 +57,7 @@ public class CarreraService {
         this.equipos = equipos;
         this.ligas = ligas;
         this.importaciones = importaciones;
+        this.reloj = reloj;
     }
 
     @Transactional

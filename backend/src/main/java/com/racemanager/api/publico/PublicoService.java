@@ -62,12 +62,13 @@ public class PublicoService {
     private final PilotoRepository pilotos;
     private final SesionRepository sesiones;
     private final ResultadoSesionRepository resultados;
-    private final Clock reloj = Clock.systemUTC();
+    private final Clock reloj;
 
     public PublicoService(LigaRepository ligas, CarreraRepository carreras, CircuitoRepository circuitos,
             EquipoRepository equipos, PilotoRepository pilotos, SesionRepository sesiones,
-            ResultadoSesionRepository resultados) {
+            ResultadoSesionRepository resultados, Clock reloj) {
         this.ligas = ligas;
+        this.reloj = reloj;
         this.carreras = carreras;
         this.circuitos = circuitos;
         this.equipos = equipos;

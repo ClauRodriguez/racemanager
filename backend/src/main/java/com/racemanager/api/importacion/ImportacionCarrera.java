@@ -47,7 +47,7 @@ public class ImportacionCarrera {
     protected ImportacionCarrera() { }
 
     public ImportacionCarrera(Long carreraId, Long managerId, String nombreArchivo,
-                              String sha256, int tamanoBytes, String detalleJson) {
+                              String sha256, int tamanoBytes, String detalleJson, LocalDateTime procesadoEn) {
         this.carreraId = carreraId;
         this.managerId = managerId;
         this.nombreArchivo = nombreArchivo;
@@ -55,7 +55,7 @@ public class ImportacionCarrera {
         this.tamanoBytes = tamanoBytes;
         this.detalleJson = detalleJson;
         this.estado = Estado.PROCESADA;
-        this.procesadoEn = LocalDateTime.now(java.time.Clock.systemUTC());
+        this.procesadoEn = procesadoEn;
     }
 
     /** Revisión del organizador: los resultados se aceptan como oficiales (aún no publicados). */
