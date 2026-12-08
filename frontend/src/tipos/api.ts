@@ -45,6 +45,22 @@ export interface PilotoPublico {
   puntos: number
 }
 
+export interface PilotoHistorialServidor {
+  nombre: string
+  carreras: number
+  victorias: number
+  podios: number
+  mejorPosicion: number | null
+  mejorVueltaMs: number | null
+}
+
+export interface HistorialPilotosServidor {
+  servidor: string
+  carrerasAnalizadas: number
+  actualizadoEn: string
+  pilotos: PilotoHistorialServidor[]
+}
+
 export interface ResultadoReciente {
   carreraId: number
   carrera: string

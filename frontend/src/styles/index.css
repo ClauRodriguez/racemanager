@@ -112,6 +112,19 @@ h1, h2, h3, .rm-display {
   background: var(--rm-red); border-color: var(--rm-red); box-shadow: 0 3px 12px rgba(225, 6, 0, 0.18);
 }
 .rm-server-live:hover, .rm-server-live:focus-visible { color: #fff; background: #bf0500; border-color: #bf0500; }
+.rm-pilot-kicker { color: var(--rm-red); font: 700 0.75rem var(--rm-font-display); letter-spacing: 0.16em; text-transform: uppercase; }
+.rm-pilot-list { border-top: 1px solid var(--rm-border); }
+.rm-pilot-row {
+  display: grid; grid-template-columns: 2.5rem minmax(12rem, 1fr) auto; align-items: center; gap: 1rem;
+  padding: 0.85rem 0.35rem; border-bottom: 1px solid var(--rm-border);
+}
+.rm-pilot-position { color: var(--rm-red); font: 800 1.15rem var(--rm-font-display); font-variant-numeric: tabular-nums; }
+.rm-pilot-name { display: grid; gap: 0.15rem; min-width: 0; }
+.rm-pilot-name > span { font-size: 1.1rem; font-weight: 700; overflow-wrap: anywhere; }
+.rm-pilot-metrics { display: flex; align-items: center; gap: clamp(0.75rem, 3vw, 2rem); }
+.rm-pilot-metrics > span { display: grid; justify-items: end; min-width: 3.5rem; }
+.rm-pilot-metrics strong { font: 800 1.15rem var(--rm-font-display); font-variant-numeric: tabular-nums; }
+.rm-pilot-metrics small { color: var(--rm-muted); font: 0.68rem var(--rm-font-display); letter-spacing: 0.07em; text-transform: uppercase; }
 .rm-card-title {
   font-family: var(--rm-font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
   font-size: 0.95rem; color: var(--rm-muted); margin: 0 0 0.8rem; display: flex; align-items: center; gap: 0.5rem;
@@ -170,3 +183,9 @@ h1, h2, h3, .rm-display {
 
 /* Los hijos de grillas CSS no deben ensancharse por el contenido (tablas en móviles). */
 .d-grid > *, .rm-card, .rm-table-scroll { min-width: 0; }
+
+@media (max-width: 767px) {
+  .rm-pilot-row { grid-template-columns: 2rem minmax(0, 1fr); gap: 0.65rem; }
+  .rm-pilot-metrics { grid-column: 2; justify-content: flex-start; gap: 1.25rem; }
+  .rm-pilot-metrics > span { justify-items: start; }
+}

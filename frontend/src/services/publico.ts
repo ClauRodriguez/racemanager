@@ -1,7 +1,7 @@
 import { api } from './api'
 import type {
-  CampeonatoResumen, CarreraResultados, EstadoServidor, FechaPublica, PilotoDetalle, PilotoPublico,
-  PosicionCampeonato,
+  CampeonatoResumen, CarreraResultados, EstadoServidor, FechaPublica, HistorialPilotosServidor,
+  PilotoDetalle, PilotoPublico, PosicionCampeonato,
 } from '../tipos/api'
 
 /** API pública de solo lectura (sin autenticación). */
@@ -18,4 +18,6 @@ export const publico = {
   resultados: (carreraId: number) =>
     api.get<CarreraResultados>(`/public/carreras/${carreraId}/resultados`).then((r) => r.data),
   servidores: () => api.get<EstadoServidor[]>('/public/servidores').then((r) => r.data),
+  historialPilotos: () =>
+    api.get<HistorialPilotosServidor>('/public/servidores/pilotos').then((r) => r.data),
 }
