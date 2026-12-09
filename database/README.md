@@ -4,7 +4,7 @@ Esquema MySQL 8 (requiere 8.0.16 o superior por las restricciones `CHECK`).
 
 | Archivo | Descripción |
 |---|---|
-| `schema.sql` | Creación de la base, tablas, claves foráneas y roles iniciales (versión 4). |
+| `schema.sql` | Creación de la base, tablas, claves foráneas y roles iniciales (versión 5). |
 | `migraciones/002_importacion_y_publicacion.sql` | Actualiza una base creada con la versión 1 del esquema. |
 | `migraciones/003_detalle_importacion.sql` | Añade la vista previa JSON normalizada para el importador nativo. |
 | `pruebas/verificar-restricciones.sql` | Prueba automática de las restricciones (duplicados, una confirmada por carrera, publicación auditada). Solo sobre bases de prueba; la ejecuta el CI. |

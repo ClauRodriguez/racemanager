@@ -62,13 +62,14 @@ jobs:
               JOIN piloto p ON p.id = r.piloto_id
              WHERE c.estado = 'PUBLICADA' GROUP BY p.nickname ORDER BY SUM(r.puntos) DESC LIMIT 1" | tee /tmp/lider.txt
           grep -q 'LFerrero' /tmp/lider.txt
-      - name: Base existente - migraciones 002, 003 y 004 sobre el esquema v1
+      - name: Base existente - migraciones 002 a 005 sobre el esquema v1
         run: |
           mysql -h 127.0.0.1 -uroot -e "DROP DATABASE racemanager"
           git show 5792797:database/schema.sql | mysql -h 127.0.0.1 -uroot
           mysql -h 127.0.0.1 -uroot < database/migraciones/002_importacion_y_publicacion.sql
           mysql -h 127.0.0.1 -uroot < database/migraciones/003_detalle_importacion.sql
           mysql -h 127.0.0.1 -uroot < database/migraciones/004_mvp_campeonato_publico.sql
+          mysql -h 127.0.0.1 -uroot < database/migraciones/005_pilotos_independientes.sql
           mysql -h 127.0.0.1 -uroot < database/pruebas/verificar-restricciones.sql
 
   frontend:

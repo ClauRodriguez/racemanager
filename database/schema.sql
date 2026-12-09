@@ -1,6 +1,6 @@
 -- =============================================================================
 -- RaceManager — Esquema de Base de Datos (MySQL)
--- Versión 4: puntos oficiales y pilotos independientes.
+-- Versión 5: puntos oficiales y pilotos independientes.
 -- Para bases anteriores, aplicar las migraciones pendientes de database/migraciones/.
 -- =============================================================================
 -- Motor: MySQL 8.x

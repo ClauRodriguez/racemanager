@@ -2,7 +2,7 @@
 
 **Motor:** MySQL 8.x  
 **Script:** [`database/schema.sql`](../../database/schema.sql)  
-**Versión:** 4 — puntos oficiales y pilotos independientes
+**Versión:** 5 — puntos oficiales y pilotos independientes
 
 ## Cómo aplicarlo
 
