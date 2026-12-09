@@ -10,6 +10,7 @@ import { CarreraPage } from './paginas/publico/CarreraPage'
 import { PilotosPage } from './paginas/publico/PilotosPage'
 import { PilotoPage } from './paginas/publico/PilotoPage'
 import { AdminPage } from './paginas/admin/AdminPage'
+import { AdminDashboardPage } from './paginas/admin/AdminDashboardPage'
 import { AdminCarreraPage } from './paginas/admin/AdminCarreraPage'
 
 function NoEncontrada() {
@@ -34,7 +35,8 @@ export default function App() {
         <Route path="/pilotos/:id" element={<PilotoPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route element={<RequiereSesion />}>
-          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/ligas" element={<AdminPage />} />
           <Route path="/admin/ligas/:ligaId" element={<AdminPage />} />
           <Route path="/admin/ligas/:ligaId/carreras/:carreraId" element={<AdminCarreraPage />} />
         </Route>

@@ -1,7 +1,7 @@
 -- =============================================================================
 -- RaceManager — Esquema de Base de Datos (MySQL)
--- Versión 2 (2da entrega): importación sin duplicados y publicación auditada.
--- Para bases creadas con la versión 1 aplicar database/migraciones/002_*.sql
+-- Versión 4: puntos oficiales y pilotos independientes.
+-- Para bases anteriores, aplicar las migraciones pendientes de database/migraciones/.
 -- =============================================================================
 -- Motor: MySQL 8.x
 -- Charset: utf8mb4
@@ -97,7 +97,9 @@ CREATE TABLE equipo (
 
 CREATE TABLE piloto (
   id              BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  equipo_id       BIGINT UNSIGNED NOT NULL,
+  liga_id         BIGINT UNSIGNED NOT NULL,
+  equipo_id       BIGINT UNSIGNED NULL,
+  equipo_id_unico BIGINT UNSIGNED GENERATED ALWAYS AS (IFNULL(equipo_id, 0)) STORED,
   usuario_id      BIGINT UNSIGNED NULL,  -- cuenta con rol PILOTO (opcional)
   categoria_id    BIGINT UNSIGNED NULL,
   nombre          VARCHAR(120) NOT NULL,
@@ -106,9 +108,11 @@ CREATE TABLE piloto (
   creado_en       DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   actualizado_en  DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (id),
-  UNIQUE KEY uk_piloto_equipo_nickname (equipo_id, nickname),
+  UNIQUE KEY uk_piloto_liga_equipo_nickname (liga_id, equipo_id_unico, nickname),
+  KEY ix_piloto_equipo (equipo_id),
   KEY ix_piloto_usuario (usuario_id),
   KEY ix_piloto_categoria (categoria_id),
+  CONSTRAINT fk_piloto_liga      FOREIGN KEY (liga_id)      REFERENCES liga (id),
   CONSTRAINT fk_piloto_equipo    FOREIGN KEY (equipo_id)    REFERENCES equipo (id),
   CONSTRAINT fk_piloto_usuario   FOREIGN KEY (usuario_id)   REFERENCES usuario (id),
   CONSTRAINT fk_piloto_categoria FOREIGN KEY (categoria_id) REFERENCES categoria (id)

@@ -8,7 +8,7 @@
 -- Los puntos de las fechas publicadas son los que "asignó" el organizador DEMO al confirmar
 -- (escala 25-18-15-12-10-8-6-4-2-1 usada solo como ejemplo); RaceManager no impone reglamento.
 --
--- Requiere un esquema completo (schema.sql o migraciones hasta 004). Ejecutar UNA sola vez:
+-- Requiere un esquema completo (schema.sql o migraciones hasta 005). Ejecutar UNA sola vez:
 -- el inicializador del backend lo omite si el campeonato DEMO ya existe.
 -- El usuario organizador DEMO no puede iniciar sesión (hash inválido): la administración se
 -- hace con el administrador creado por RACEMANAGER_ADMIN_EMAIL / RACEMANAGER_ADMIN_PASSWORD.
@@ -43,16 +43,16 @@ INSERT INTO equipo (liga_id, nombre) VALUES (@liga, 'Cóndor Motorsport (DEMO)')
 INSERT INTO equipo (liga_id, nombre) VALUES (@liga, 'Pampa GT (DEMO)'); SET @equipo_2 = LAST_INSERT_ID();
 INSERT INTO equipo (liga_id, nombre) VALUES (@liga, 'Andes Speed (DEMO)'); SET @equipo_3 = LAST_INSERT_ID();
 INSERT INTO equipo (liga_id, nombre) VALUES (@liga, 'Delta Simsport (DEMO)'); SET @equipo_4 = LAST_INSERT_ID();
-INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_0, 'Lucas Ferrero', 'LFerrero'); SET @piloto_0 = LAST_INSERT_ID();
-INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_0, 'Martina Quiroga', 'MQuiroga'); SET @piloto_1 = LAST_INSERT_ID();
-INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_1, 'Tomás Ibarra', 'TIbarra'); SET @piloto_2 = LAST_INSERT_ID();
-INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_1, 'Valentina Sosa', 'VSosa'); SET @piloto_3 = LAST_INSERT_ID();
-INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_2, 'Joaquín Medina', 'JMedina'); SET @piloto_4 = LAST_INSERT_ID();
-INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_2, 'Camila Rivas', 'CRivas'); SET @piloto_5 = LAST_INSERT_ID();
-INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_3, 'Nicolás Herrera', 'NHerrera'); SET @piloto_6 = LAST_INSERT_ID();
-INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_3, 'Sofía Benítez', 'SBenitez'); SET @piloto_7 = LAST_INSERT_ID();
-INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_4, 'Mateo Correa', 'MCorrea'); SET @piloto_8 = LAST_INSERT_ID();
-INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_4, 'Julieta Paz', 'JPaz'); SET @piloto_9 = LAST_INSERT_ID();
+INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_0, 'Lucas Ferrero', 'LFerrero'); SET @piloto_0 = LAST_INSERT_ID();
+INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_0, 'Martina Quiroga', 'MQuiroga'); SET @piloto_1 = LAST_INSERT_ID();
+INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_1, 'Tomás Ibarra', 'TIbarra'); SET @piloto_2 = LAST_INSERT_ID();
+INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_1, 'Valentina Sosa', 'VSosa'); SET @piloto_3 = LAST_INSERT_ID();
+INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_2, 'Joaquín Medina', 'JMedina'); SET @piloto_4 = LAST_INSERT_ID();
+INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_2, 'Camila Rivas', 'CRivas'); SET @piloto_5 = LAST_INSERT_ID();
+INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_3, 'Nicolás Herrera', 'NHerrera'); SET @piloto_6 = LAST_INSERT_ID();
+INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_3, 'Sofía Benítez', 'SBenitez'); SET @piloto_7 = LAST_INSERT_ID();
+INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_4, 'Mateo Correa', 'MCorrea'); SET @piloto_8 = LAST_INSERT_ID();
+INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_4, 'Julieta Paz', 'JPaz'); SET @piloto_9 = LAST_INSERT_ID();
 
 -- Fecha 1 - Monza
 INSERT INTO carrera (liga_id, circuito_id, nombre, fecha_hora) VALUES (@liga, @circuito_0, 'Fecha 1 - Monza', '2026-11-15 21:00:00');

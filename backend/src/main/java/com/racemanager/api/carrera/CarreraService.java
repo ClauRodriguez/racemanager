@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -139,12 +140,15 @@ public class CarreraService {
         String circuito = circuitos.findById(c.getCircuitoId()).map(Circuito::getNombre).orElse(null);
         List<Long> ids = participantes.findByCarreraId(c.getId()).stream().map(CarreraPiloto::getPilotoId).toList();
         List<Piloto> lista = ids.isEmpty() ? List.of() : pilotos.findByIdIn(ids);
-        Map<Long, String> nombresEquipo = lista.isEmpty() ? Map.of()
-            : equipos.findByIdIn(lista.stream().map(Piloto::getEquipoId).collect(Collectors.toSet())).stream()
+        Set<Long> equipoIds = lista.stream().map(Piloto::getEquipoId).filter(Objects::nonNull)
+            .collect(Collectors.toSet());
+        Map<Long, String> nombresEquipo = equipoIds.isEmpty() ? Map.of()
+            : equipos.findByIdIn(equipoIds).stream()
                 .collect(Collectors.toMap(Equipo::getId, Equipo::getNombre, (a, b) -> a));
         List<Participante> inscriptos = lista.stream()
             .sorted((a, b) -> a.getNickname().compareToIgnoreCase(b.getNickname()))
-            .map(p -> new Participante(p.getId(), p.getNombre(), p.getNickname(), nombresEquipo.get(p.getEquipoId())))
+            .map(p -> new Participante(p.getId(), p.getNombre(), p.getNickname(),
+                p.getEquipoId() == null ? null : nombresEquipo.get(p.getEquipoId())))
             .toList();
         List<ImportacionResumen> cargas = importaciones.findByCarreraIdOrderByIdDesc(c.getId()).stream()
             .map(i -> new ImportacionResumen(i.getId(), i.getNombreArchivo(), i.getEstado().name(), i.getProcesadoEn()))

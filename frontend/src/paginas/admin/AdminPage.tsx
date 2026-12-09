@@ -126,7 +126,7 @@ function PanelLiga({ ligaId }: { ligaId: number }) {
             <h2 className="rm-card-title">Pilotos</h2>
             <ul className="list-unstyled small d-grid gap-1 mb-2" style={{ maxHeight: 240, overflowY: 'auto' }}>
               {(pilotos.datos ?? []).map((p) => (
-                <li key={p.id}><strong>{p.nickname}</strong> <span className="rm-muted">· {p.nombre} · {p.equipo}</span></li>
+                <li key={p.id}><strong>{p.nickname}</strong> <span className="rm-muted">· {p.nombre} · {p.equipo ?? 'Independiente'}</span></li>
               ))}
               {pilotos.datos?.length === 0 && <li className="rm-muted">Sin pilotos.</li>}
             </ul>
@@ -182,13 +182,12 @@ function NuevoPiloto({ ligaId, equipos, alCrear }:
     e.preventDefault()
     setError(null)
     try {
-      await admin.crearPiloto(ligaId, { nombre, nickname, equipoId: Number(equipoId) })
+      await admin.crearPiloto(ligaId, { nombre, nickname, equipoId: equipoId ? Number(equipoId) : null })
       setNombre(''); setNickname('')
       alCrear()
     } catch (err) { setError(mensajeError(err)) }
   }
 
-  if (equipos.length === 0) return <p className="rm-muted small mb-0">Creá un equipo antes de registrar pilotos.</p>
   return (
     <form onSubmit={enviar} className="d-grid gap-2">
       <div className="d-flex gap-2">
@@ -197,8 +196,8 @@ function NuevoPiloto({ ligaId, equipos, alCrear }:
         <input className="form-control form-control-sm" placeholder="Nickname" value={nickname}
           onChange={(e) => setNickname(e.target.value)} required maxLength={80} />
       </div>
-      <select className="form-select form-select-sm" value={equipoId} onChange={(e) => setEquipoId(e.target.value)} required>
-        <option value="">Equipo…</option>
+      <select className="form-select form-select-sm" value={equipoId} onChange={(e) => setEquipoId(e.target.value)}>
+        <option value="">Sin equipo (independiente)</option>
         {equipos.map((e) => <option key={e.id} value={e.id}>{e.nombre}</option>)}
       </select>
       {error && <small className="text-danger">{error}</small>}

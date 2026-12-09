@@ -14,7 +14,7 @@ export const admin = {
     api.post<Equipo>(`/ligas/${ligaId}/equipos`, { nombre }).then((r) => r.data),
 
   pilotos: (ligaId: number) => api.get<PilotoGestion[]>(`/ligas/${ligaId}/pilotos`).then((r) => r.data),
-  crearPiloto: (ligaId: number, datos: { nombre: string; nickname: string; equipoId: number }) =>
+  crearPiloto: (ligaId: number, datos: { nombre: string; nickname: string; equipoId: number | null }) =>
     api.post<PilotoGestion>(`/ligas/${ligaId}/pilotos`, datos).then((r) => r.data),
 
   circuitos: () => api.get<Circuito[]>('/circuitos').then((r) => r.data),

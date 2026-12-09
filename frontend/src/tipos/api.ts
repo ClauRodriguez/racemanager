@@ -155,7 +155,7 @@ export interface PilotoGestion {
   id: number
   nombre: string
   nickname: string
-  equipoId: number
+  equipoId: number | null
   equipo: string | null
 }
 

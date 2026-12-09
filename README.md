@@ -74,7 +74,7 @@ mysql -u root -p < database/demo/datos-demo.sql      # opcional: campeonato DEMO
 mysql -u root -p < database/datos-desarrollo.sql     # opcional: usuarios de desarrollo
 ```
 
-Bases creadas con versiones anteriores: aplicar en orden `database/migraciones/002…004`.
+Bases creadas con versiones anteriores: aplicar las migraciones pendientes en orden (`002` a `005`).
 
 ### 2. Backend
 

@@ -124,9 +124,10 @@ public class PublicoService {
     public PilotoDetalle piloto(Long pilotoId) {
         Piloto piloto = pilotos.findById(pilotoId)
             .orElseThrow(() -> new RecursoNoEncontradoException("Piloto no encontrado"));
-        Equipo equipo = equipos.findById(piloto.getEquipoId())
-            .orElseThrow(() -> new RecursoNoEncontradoException("Piloto no encontrado"));
-        Liga liga = ligaActiva(equipo.getLigaId());
+        String nombreEquipo = piloto.getEquipoId() == null ? null
+            : equipos.findById(piloto.getEquipoId()).map(Equipo::getNombre)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Piloto no encontrado"));
+        Liga liga = ligaActiva(piloto.getLigaId());
 
         PosicionCampeonato pos = tabla(liga.getId()).stream()
             .filter(p -> p.pilotoId().equals(pilotoId)).findFirst().orElse(null);
@@ -145,7 +146,7 @@ public class PublicoService {
                 f.resultado().getMejorVueltaMs()))
             .toList();
         Estadistica est = estadistica(propias);
-        return new PilotoDetalle(piloto.getId(), piloto.getNickname(), piloto.getNombre(), equipo.getNombre(),
+        return new PilotoDetalle(piloto.getId(), piloto.getNickname(), piloto.getNombre(), nombreEquipo,
             liga.getId(), liga.getNombre(), pos == null ? null : pos.posicion(),
             pos == null ? BigDecimal.ZERO : pos.puntos(), est.carreras(), est.victorias(), est.podios(),
             mejorVuelta, recientes);
