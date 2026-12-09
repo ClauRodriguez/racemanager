@@ -48,6 +48,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # necesario para leer el esquema v1 desde el historial
+      - name: Esperar MySQL por TCP
+        run: |
+          for intento in {1..30}; do
+            if mysqladmin --protocol=tcp -h 127.0.0.1 -uroot ping; then
+              echo "MySQL acepta conexiones TCP"
+              exit 0
+            fi
+            echo "Esperando MySQL TCP... ($intento/30)"
+            sleep 2
+          done
+          echo "MySQL no estuvo disponible por TCP a tiempo" >&2
+          exit 1
       - name: Base nueva - schema.sql, datos de desarrollo y prueba de restricciones
         run: |
           mysql -h 127.0.0.1 -uroot < database/schema.sql
