@@ -1,6 +1,7 @@
 package com.racemanager.api.publico;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -27,6 +28,12 @@ public final class PublicoDtos {
 
     public record PilotoPublico(Long id, String nickname, String nombre, String equipo, Long campeonatoId,
                                 String campeonato, Integer posicion, BigDecimal puntos) { }
+
+    public record PilotoHistorialServidor(String nombre, int carreras, int victorias, int podios,
+                                          Integer mejorPosicion, Long mejorVueltaMs) { }
+
+    public record HistorialPilotosServidor(String servidor, int carrerasAnalizadas, Instant actualizadoEn,
+                                           List<PilotoHistorialServidor> pilotos) { }
 
     public record ResultadoReciente(Long carreraId, String carrera, String circuito, LocalDateTime fechaHora,
                                     String sesion, Integer posicion, BigDecimal puntos, Long mejorVueltaMs) { }

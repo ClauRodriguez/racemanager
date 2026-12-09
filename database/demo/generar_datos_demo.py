@@ -31,7 +31,7 @@ ENCABEZADO = """-- =============================================================
 -- Los puntos de las fechas publicadas son los que "asignó" el organizador DEMO al confirmar
 -- (escala 25-18-15-12-10-8-6-4-2-1 usada solo como ejemplo); RaceManager no impone reglamento.
 --
--- Requiere un esquema completo (schema.sql o migraciones hasta 004). Ejecutar UNA sola vez:
+-- Requiere un esquema completo (schema.sql o migraciones hasta 005). Ejecutar UNA sola vez:
 -- el inicializador del backend lo omite si el campeonato DEMO ya existe.
 -- El usuario organizador DEMO no puede iniciar sesión (hash inválido): la administración se
 -- hace con el administrador creado por RACEMANAGER_ADMIN_EMAIL / RACEMANAGER_ADMIN_PASSWORD.
@@ -63,7 +63,7 @@ SET @liga = LAST_INSERT_ID();
     for i, equipo in enumerate(equipos):
         sql.append(f"INSERT INTO equipo (liga_id, nombre) VALUES (@liga, '{equipo} (DEMO)'); SET @equipo_{i} = LAST_INSERT_ID();")
     for i, (nombre, nick, equipo) in enumerate(PILOTOS):
-        sql.append(f"INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (@equipo_{equipos.index(equipo)}, "
+        sql.append(f"INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (@liga, @equipo_{equipos.index(equipo)}, "
                    f"'{nombre}', '{nick}'); SET @piloto_{i} = LAST_INSERT_ID();")
     sql.append("")
     for f, (nombre, circuito, fecha, publicada) in enumerate(FECHAS):

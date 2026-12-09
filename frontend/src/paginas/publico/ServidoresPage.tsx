@@ -13,12 +13,18 @@ export function ServidoresPage() {
     <div className="d-grid gap-3">
       <div className="d-flex flex-wrap justify-content-between align-items-end gap-2">
         <div>
-          <h1 className="mb-1">Servidores</h1>
-          <p className="rm-muted mb-0">Estado de los servidores de Assetto Corsa de la competencia.</p>
+          <h1 className="mb-1">Servidores activos</h1>
+          <p className="rm-muted mb-0">Estado en vivo, modalidad y opciones para conectarte.</p>
         </div>
-        <small className="rm-muted">
-          {actualizado ? `Actualizado: ${formatearFecha(actualizado)}` : ''} · se actualiza cada 30 s
-        </small>
+        <div className="d-flex align-items-center gap-3">
+          <small className="rm-muted">
+            {actualizado ? `Actualizado: ${formatearFecha(actualizado)}` : 'Actualización automática cada 30 s'}
+          </small>
+          <button type="button" className="btn btn-sm btn-outline-light"
+            onClick={recargar} disabled={cargando}>
+            Actualizar
+          </button>
+        </div>
       </div>
       {cargando && !datos && <Cargando />}
       {error && <MensajeError mensaje={error} reintentar={recargar} />}
@@ -26,8 +32,8 @@ export function ServidoresPage() {
         <div className="rm-card"><p className="mb-0 rm-muted">La organización todavía no configuró servidores.</p></div>
       )}
       <div className="row g-3">
-        {(datos ?? []).map((s) => (
-          <div key={s.id} className="col-md-6 col-lg-4"><TarjetaServidor servidor={s} /></div>
+        {(datos ?? []).map((s, indice) => (
+          <div key={s.id} className="col-md-6"><TarjetaServidor servidor={s} numero={indice + 1} /></div>
         ))}
       </div>
     </div>

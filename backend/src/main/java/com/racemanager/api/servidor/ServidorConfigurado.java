@@ -8,18 +8,34 @@ import java.util.Locale;
  * Los usuarios públicos nunca envían URLs: así se evita que el backend haga solicitudes a
  * destinos arbitrarios (SSRF).
  *
- * @param urlEstado     endpoint de estado que usará el adaptador HTTP cuando exista (opcional)
+ * @param urlEstado     endpoint JSON de estado del servidor (opcional)
  * @param urlLiveTiming enlace público de live timing (opcional, solo http/https)
+ * @param urlIngreso    enlace para abrir Content Manager (opcional, solo http/https)
  */
-public record ServidorConfigurado(String id, String nombre, String urlEstado, String urlLiveTiming) {
+public record ServidorConfigurado(
+    String id,
+    String nombre,
+    String urlEstado,
+    String urlLiveTiming,
+    String urlIngreso) {
 
     /** Devuelve el enlace de live timing solo si es http(s); evita esquemas como javascript:. */
     public String liveTimingSeguro() {
-        if (urlLiveTiming == null || urlLiveTiming.isBlank()) return null;
+        return urlHttpSeguro(urlLiveTiming);
+    }
+
+    /** Devuelve el enlace de acceso solo si es http(s). */
+    public String urlIngresoSeguro() {
+        return urlHttpSeguro(urlIngreso);
+    }
+
+    private static String urlHttpSeguro(String url) {
+        if (url == null || url.isBlank()) return null;
         try {
-            URI uri = URI.create(urlLiveTiming.trim());
+            URI uri = URI.create(url.trim());
             String esquema = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
-            return (esquema.equals("https") || esquema.equals("http")) && uri.getHost() != null ? uri.toString() : null;
+            return (esquema.equals("https") || esquema.equals("http"))
+                && uri.getHost() != null && uri.getUserInfo() == null ? uri.toString() : null;
         } catch (IllegalArgumentException ex) {
             return null;
         }

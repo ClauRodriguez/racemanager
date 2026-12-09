@@ -74,7 +74,7 @@ mysql -u root -p < database/demo/datos-demo.sql      # opcional: campeonato DEMO
 mysql -u root -p < database/datos-desarrollo.sql     # opcional: usuarios de desarrollo
 ```
 
-Bases creadas con versiones anteriores: aplicar en orden `database/migraciones/002…004`.
+Bases creadas con versiones anteriores: aplicar las migraciones pendientes en orden (`002` a `005`).
 
 ### 2. Backend
 
@@ -91,7 +91,7 @@ Variables de entorno (Spring Boot **no** lee archivos `.env`):
 | `ZONA_HORARIA` | no | Zona de la competencia (`America/Argentina/Buenos_Aires`). La base guarda UTC; fechas de carrera y auditoría se muestran en esta zona |
 | `RACEMANAGER_ADMIN_EMAIL` / `RACEMANAGER_ADMIN_PASSWORD` | no | Crean el primer ADMIN si no existe (contraseña 12-72 caracteres) |
 | `DB_INICIALIZAR` / `DB_CARGAR_DEMO` | no | `true`: crea el esquema en una base vacía / carga DEMO si falta (no destructivo) |
-| `SERVIDORES_PROVEEDOR` + `RACEMANAGER_SERVIDORES_LISTA_0_ID`, `_NOMBRE`, `_URL_LIVE_TIMING` | no | Servidores a mostrar (ver [estado de servidores](docs/servidores/estado-servidores.md)) |
+| `SERVIDORES_PROVEEDOR` + `RACEMANAGER_SERVIDORES_LISTA_0_ID`, `_NOMBRE`, `_URL_ESTADO`, `_URL_LIVE_TIMING`, `_URL_INGRESO` | no | Estado público y enlaces del servidor. `http` puede leer `/public/live.json` (ver [estado de servidores](docs/servidores/estado-servidores.md)) |
 
 ```powershell
 $env:DB_USER="racemanager"; $env:DB_PASSWORD="<clave-local>"; $env:JWT_SECRET="<48+ caracteres aleatorios>"

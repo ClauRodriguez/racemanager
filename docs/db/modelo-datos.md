@@ -2,7 +2,7 @@
 
 **Motor:** MySQL 8.x  
 **Script:** [`database/schema.sql`](../../database/schema.sql)  
-**Versión:** 2 (2da entrega) — importación sin duplicados y publicación auditada
+**Versión:** 5 — puntos oficiales y pilotos independientes
 
 ## Cómo aplicarlo
 
@@ -12,7 +12,7 @@ mysql -u root -p < database/schema.sql
 
 O desde MySQL Workbench: abrir y ejecutar `database/schema.sql`.
 
-Para una base creada con la versión 1: `database/migraciones/002_importacion_y_publicacion.sql`.
+Para una base existente, aplicar en orden las migraciones que falten (`002` a `005`).
 Datos de ejemplo para desarrollo: `database/datos-desarrollo.sql`.
 
 ## Diagrama entidad-relación
@@ -29,9 +29,10 @@ erDiagram
     USUARIO o|--o{ IMPORTACION_CARRERA : revisa
     LIGA ||--o{ CATEGORIA : define
     LIGA ||--o{ EQUIPO : agrupa
+    LIGA ||--o{ PILOTO : inscribe
     LIGA ||--o{ CARRERA : organiza
     LIGA ||--o{ VEHICULO : registra
-    EQUIPO ||--o{ PILOTO : integra
+    EQUIPO o|--o{ PILOTO : integra
     EQUIPO o|--o{ VEHICULO : asigna
     PILOTO o|--o{ VEHICULO : conduce
     CATEGORIA o|--o{ PILOTO : clasifica
@@ -97,6 +98,7 @@ erDiagram
     }
     PILOTO {
         bigint id PK
+        bigint liga_id FK
         bigint equipo_id FK
         bigint usuario_id FK
         bigint categoria_id FK
@@ -208,7 +210,7 @@ En las tablas puente, la clave primaria compuesta evita repetir la misma asociac
 | `liga` | Competencia administrada por un usuario; agrupa categorías, equipos, vehículos y carreras. |
 | `categoria` | Pertenece a una liga; puede clasificar pilotos y vehículos y delimitar una carrera. |
 | `equipo` | Pertenece a una liga, puede tener una cuenta de usuario asociada y agrupa pilotos. Puede inscribirse en carreras mediante `carrera_equipo`. |
-| `piloto` | Pertenece obligatoriamente a un equipo; puede tener usuario y categoría asociados. Participa en carreras y sesiones. |
+| `piloto` | Pertenece directamente a una liga y puede estar asociado opcionalmente a un equipo; puede tener usuario y categoría asociados. Participa en carreras y sesiones. |
 | `vehiculo` | Pertenece a una liga; su equipo, piloto y categoría son opcionales. Puede asignarse al piloto de una inscripción de carrera. |
 | `circuito` | Catálogo de circuitos; una carrera requiere exactamente un circuito. |
 | `carrera` | Pertenece a una liga y circuito; la categoría y quien publica son opcionales. Contiene sesiones, inscripciones e importaciones. |
@@ -222,7 +224,7 @@ En las tablas puente, la clave primaria compuesta evita repetir la misma asociac
 ### Cardinalidades y restricciones de relación
 
 - Una liga tiene un manager obligatorio; un usuario puede administrar cero o varias ligas.
-- Cada equipo pertenece a una liga y cada piloto a un equipo. Una cuenta de usuario asociada a un equipo o piloto es opcional.
+- Cada equipo y piloto pertenece directamente a una liga. La asociación del piloto a un equipo es opcional; una cuenta de usuario asociada a un equipo o piloto también.
 - Una carrera pertenece a una liga y a un circuito; su categoría es opcional. Cada sesión e importación pertenece a una carrera.
 - Equipos y carreras, y pilotos y carreras, se relacionan muchos-a-muchos por sus respectivas tablas de inscripción.
 - La asignación de vehículo a una inscripción, y las asociaciones de vehículo con equipo, piloto y categoría, son opcionales.
@@ -265,13 +267,12 @@ victorias, podios y nickname. Así no se fija en el código un sistema (F1 u otr
 | `002_importacion_y_publicacion.sql` | Hash de archivo, estados de revisión, publicación auditada |
 | `003_detalle_importacion.sql` | `importacion_carrera.detalle_json` (vista previa) |
 | `004_mvp_campeonato_publico.sql` | `resultado_sesion.puntos` |
+| `005_pilotos_independientes.sql` | Liga directa del piloto y equipo opcional |
 
 Datos de demostración ficticios: `database/demo/datos-demo.sql` (generado por
 `generar_datos_demo.py`).
 
 ## Decisiones pendientes del modelo
 
-- **Piloto sin equipo o con cambio de equipo entre temporadas:** hoy `piloto.equipo_id` es obligatorio.
-  Definir con el equipo antes de mapear la entidad JPA.
 - **Correspondencia con archivos reales:** no ampliar `sesion`, `resultado_sesion` ni `vuelta`
   hasta analizar muestras reales de Assetto Corsa (ver `docs/importacion/relevamiento-archivos.md`).

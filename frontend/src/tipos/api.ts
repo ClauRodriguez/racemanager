@@ -45,6 +45,22 @@ export interface PilotoPublico {
   puntos: number
 }
 
+export interface PilotoHistorialServidor {
+  nombre: string
+  carreras: number
+  victorias: number
+  podios: number
+  mejorPosicion: number | null
+  mejorVueltaMs: number | null
+}
+
+export interface HistorialPilotosServidor {
+  servidor: string
+  carrerasAnalizadas: number
+  actualizadoEn: string
+  pilotos: PilotoHistorialServidor[]
+}
+
 export interface ResultadoReciente {
   carreraId: number
   carrera: string
@@ -110,8 +126,12 @@ export interface EstadoServidor {
   sesionActual: string | null
   pilotosConectados: number | null
   eventoEnCurso: boolean | null
-  tipoEvento: 'PRACTICA' | 'CAMPEONATO' | 'FIN_DE_SEMANA' | 'OTRO' | null
+  tipoEvento: 'PRACTICA' | 'CARRERA' | 'CAMPEONATO' | 'FIN_DE_SEMANA' | 'OTRO' | null
+  modalidad: string | null
+  autos: string[]
+  pilotosMaximos: number | null
   liveTimingUrl: string | null
+  urlIngreso: string | null
   actualizadoEn: string | null
   fuente: string
 }
@@ -135,7 +155,7 @@ export interface PilotoGestion {
   id: number
   nombre: string
   nickname: string
-  equipoId: number
+  equipoId: number | null
   equipo: string | null
 }
 

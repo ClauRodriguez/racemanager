@@ -1,6 +1,7 @@
 package com.racemanager.api.servidor;
 
 import java.time.Instant;
+import java.util.List;
 
 /**
  * Estado público de un servidor de Assetto Corsa, en un formato neutral propio de RaceManager
@@ -18,17 +19,26 @@ public record EstadoServidor(
     Integer pilotosConectados,
     Boolean eventoEnCurso,
     TipoEvento tipoEvento,
+    String modalidad,
+    List<String> autos,
+    Integer pilotosMaximos,
     String liveTimingUrl,
+    String urlIngreso,
     Instant actualizadoEn,
     String fuente) {
 
+    public EstadoServidor {
+        autos = autos == null ? List.of() : List.copyOf(autos);
+    }
+
     public enum Disponibilidad { ONLINE, OFFLINE, NO_DISPONIBLE }
 
-    public enum TipoEvento { PRACTICA, CAMPEONATO, FIN_DE_SEMANA, OTRO }
+    public enum TipoEvento { PRACTICA, CARRERA, CAMPEONATO, FIN_DE_SEMANA, OTRO }
 
     /** Estado honesto cuando no hay datos reales: nunca se inventa un estado ONLINE. */
     public static EstadoServidor noDisponible(ServidorConfigurado servidor, String fuente, Instant momento) {
         return new EstadoServidor(servidor.id(), servidor.nombre(), Disponibilidad.NO_DISPONIBLE,
-            null, null, null, null, null, servidor.liveTimingSeguro(), momento, fuente);
+            null, null, null, null, null, null, List.of(), null,
+            servidor.liveTimingSeguro(), servidor.urlIngresoSeguro(), momento, fuente);
     }
 }

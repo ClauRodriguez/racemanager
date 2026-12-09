@@ -11,6 +11,7 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 import com.racemanager.api.importacion.ArchivoImportacionInvalidoException;
 import com.racemanager.api.importacion.ImportacionDuplicadaException;
 import com.racemanager.api.importacion.ImportacionNoPermitidaException;
+import com.racemanager.api.servidor.HistorialPilotosNoDisponibleException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -36,6 +37,11 @@ public class ApiExceptionHandler {
 	@ExceptionHandler(RecursoNoEncontradoException.class)
 	ResponseEntity<Map<String, String>> noEncontrado(RecursoNoEncontradoException ex) {
 		return error(HttpStatus.NOT_FOUND, ex.getMessage());
+	}
+
+	@ExceptionHandler(HistorialPilotosNoDisponibleException.class)
+	ResponseEntity<Map<String, String>> historialPilotosNoDisponible(HistorialPilotosNoDisponibleException ex) {
+		return error(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
 	}
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)

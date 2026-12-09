@@ -13,10 +13,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.racemanager.api.publico.PublicoDtos.CampeonatoResumen;
 import com.racemanager.api.publico.PublicoDtos.CarreraResultados;
 import com.racemanager.api.publico.PublicoDtos.FechaPublica;
+import com.racemanager.api.publico.PublicoDtos.HistorialPilotosServidor;
 import com.racemanager.api.publico.PublicoDtos.PilotoDetalle;
 import com.racemanager.api.publico.PublicoDtos.PilotoPublico;
 import com.racemanager.api.publico.PublicoDtos.PosicionCampeonato;
 import com.racemanager.api.servidor.EstadoServidor;
+import com.racemanager.api.servidor.HistorialPilotosServidorService;
 import com.racemanager.api.servidor.ServidorService;
 
 /**
@@ -30,10 +32,15 @@ public class PublicoController {
 
     private final PublicoService servicio;
     private final ServidorService servidores;
+    private final HistorialPilotosServidorService historialPilotos;
 
-    public PublicoController(PublicoService servicio, ServidorService servidores) {
+    public PublicoController(
+        PublicoService servicio,
+        ServidorService servidores,
+        HistorialPilotosServidorService historialPilotos) {
         this.servicio = servicio;
         this.servidores = servidores;
+        this.historialPilotos = historialPilotos;
     }
 
     @GetMapping("/campeonatos")
@@ -74,5 +81,10 @@ public class PublicoController {
     @GetMapping("/servidores")
     public List<EstadoServidor> servidores() {
         return servidores.estados();
+    }
+
+    @GetMapping("/servidores/pilotos")
+    public HistorialPilotosServidor historialPilotos() {
+        return historialPilotos.obtener();
     }
 }

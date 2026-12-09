@@ -1,45 +1,68 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { publico } from '../../services/publico'
-import { formatearPuntos } from '../../utils/formato'
+import { formatearFecha, formatearTiempo } from '../../utils/formato'
 import { useDatos } from '../../utils/useDatos'
 import { Cargando, MensajeError } from '../../componentes/Estado'
-import { Posicion } from '../../componentes/TablaPosiciones'
 
 export function PilotosPage() {
-  const { datos, cargando, error, recargar } = useDatos(() => publico.pilotos(), [])
+  const { datos, cargando, error, recargar } = useDatos(publico.historialPilotos, [], 10 * 60_000)
   const [filtro, setFiltro] = useState('')
-  const texto = filtro.trim().toLowerCase()
-  const visibles = (datos ?? [])
-    .filter((p) => !texto || `${p.nickname} ${p.nombre} ${p.equipo ?? ''}`.toLowerCase().includes(texto))
-    .sort((a, b) => (a.posicion ?? 999) - (b.posicion ?? 999))
+  const texto = filtro.trim().toLocaleLowerCase()
+  const visibles = (datos?.pilotos ?? []).filter((piloto) => piloto.nombre.toLocaleLowerCase().includes(texto))
 
   return (
     <div className="d-grid gap-3">
-      <div className="d-flex flex-wrap justify-content-between align-items-end gap-2">
-        <h1 className="mb-0">Pilotos</h1>
-        <input className="form-control" style={{ maxWidth: 280 }} placeholder="Buscar piloto o equipo"
-          value={filtro} onChange={(e) => setFiltro(e.target.value)} aria-label="Buscar piloto" />
-      </div>
-      {cargando && !datos && <Cargando />}
+      <header className="d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+          <p className="rm-pilot-kicker mb-1">Estadísticas e historial</p>
+          <h1 className="mb-1">Pilotos{datos ? ` (${datos.pilotos.length})` : ''}</h1>
+          <p className="rm-muted mb-0">
+            Historial de carreras de {datos?.servidor ?? 'los servidores configurados'}.
+          </p>
+        </div>
+        <div className="d-flex align-items-center gap-2">
+          <input className="form-control" style={{ maxWidth: 280 }} placeholder="Buscar piloto"
+            value={filtro} onChange={(e) => setFiltro(e.target.value)} aria-label="Buscar piloto" />
+          <button type="button" className="btn btn-sm btn-outline-light" onClick={recargar} disabled={cargando}>
+            Actualizar
+          </button>
+        </div>
+      </header>
+
+      {cargando && !datos && <Cargando texto="Consultando el historial de carreras…" />}
       {error && <MensajeError mensaje={error} reintentar={recargar} />}
-      {datos && visibles.length === 0 && <p className="rm-muted">No hay pilotos para mostrar.</p>}
-      <div className="row g-3">
-        {visibles.map((p) => (
-          <div key={p.id} className="col-sm-6 col-lg-4">
-            <Link to={`/pilotos/${p.id}`} className="rm-list-link">
-              <div className="rm-card d-flex align-items-center gap-3">
-                <Posicion valor={p.posicion} />
-                <div className="flex-grow-1">
-                  <div className="rm-display h5 mb-0">{p.nickname}</div>
-                  <small className="rm-muted">{p.equipo ?? 'Sin equipo'} · {p.campeonato}</small>
-                </div>
-                <div className="text-end"><div className="fw-bold">{formatearPuntos(p.puntos)}</div><small className="rm-muted">pts</small></div>
-              </div>
-            </Link>
-          </div>
-        ))}
-      </div>
+      {datos && (
+        <>
+          <p className="rm-muted small mb-0">
+            {datos.carrerasAnalizadas} carreras analizadas · actualizado {formatearFecha(datos.actualizadoEn)}.
+            {' '}Solo cuenta carreras con participación registrada; no incluye prácticas, clasificación ni puntos.
+          </p>
+          {visibles.length === 0 ? (
+            <p className="rm-muted mb-0">
+              {datos.pilotos.length === 0 ? 'No hay resultados de carreras disponibles.' : 'No se encontraron pilotos.'}
+            </p>
+          ) : (
+            <ol className="rm-pilot-list list-unstyled mb-0" aria-label="Historial de pilotos">
+              {visibles.map((piloto, indice) => (
+                <li className="rm-pilot-row" key={`${piloto.nombre}-${indice}`}>
+                  <span className="rm-pilot-position" aria-hidden="true">{String(indice + 1).padStart(2, '0')}</span>
+                  <div className="rm-pilot-name">
+                    <span className="rm-display">{piloto.nombre}</span>
+                    <small className="rm-muted">
+                      Mejor puesto: {piloto.mejorPosicion ?? '—'} · Vuelta rápida: {formatearTiempo(piloto.mejorVueltaMs)}
+                    </small>
+                  </div>
+                  <div className="rm-pilot-metrics">
+                    <span><strong>{piloto.carreras}</strong><small>Carreras</small></span>
+                    <span><strong>{piloto.victorias}</strong><small>Victorias</small></span>
+                    <span><strong>{piloto.podios}</strong><small>Podios</small></span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </>
+      )}
     </div>
   )
 }

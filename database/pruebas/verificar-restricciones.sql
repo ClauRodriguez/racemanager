@@ -85,8 +85,15 @@ BEGIN
   -- 6) Puntos oficiales (migración 004): no se admiten puntos negativos; decimales sí
   INSERT INTO equipo (liga_id, nombre) VALUES (v_liga, 'Equipo prueba');
   SET v_equipo = LAST_INSERT_ID();
-  INSERT INTO piloto (equipo_id, nombre, nickname) VALUES (v_equipo, 'Piloto prueba', 'prueba');
+  INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (v_liga, v_equipo, 'Piloto prueba', 'prueba');
+  INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (v_liga, NULL, 'Piloto libre', 'independiente');
   SET v_piloto = LAST_INSERT_ID();
+  SET rechazado = 0;
+  INSERT INTO piloto (liga_id, equipo_id, nombre, nickname) VALUES (v_liga, NULL, 'Duplicado', 'independiente');
+  IF rechazado = 0 THEN
+    ROLLBACK;
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'FALLA: se aceptó un nickname independiente duplicado';
+  END IF;
   INSERT INTO sesion (carrera_id, tipo, nombre, orden) VALUES (v_carrera, 'CARRERA', 'Carrera', 1);
   SET v_sesion = LAST_INSERT_ID();
   SET rechazado = 0;

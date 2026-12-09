@@ -1,6 +1,7 @@
 package com.racemanager.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
@@ -195,6 +196,36 @@ class FlujoMvpIntegracionTest {
         enviarJson(post("/api/ligas"), piloto, "{\"nombre\":\"X\"}").andExpect(status().isForbidden());
         enviarJson(post("/api/ligas"), managerA, "{\"nombre\":\"\"}").andExpect(status().isBadRequest());
         enviarJson(post("/api/circuitos"), piloto, "{\"nombre\":\"Monza\"}").andExpect(status().isForbidden());
+    }
+
+    @Test
+    void pilotoIndependientePerteneceALaLigaYPuedeInscribirseEnCarreras() throws Exception {
+        Long liga = crearLiga(managerA, "Liga independiente");
+        Long circuito = id(enviarJson(post("/api/circuitos"), managerA,
+            "{\"nombre\":\"Circuito " + UUID.randomUUID() + "\"}").andExpect(status().isCreated()));
+        Long pilotoId = id(enviarJson(post("/api/ligas/" + liga + "/pilotos"), managerA,
+            "{\"nombre\":\"Piloto libre\",\"nickname\":\"Libre\"}")
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.equipoId").value(nullValue()))
+            .andExpect(jsonPath("$.equipo").value(nullValue())));
+        enviarJson(post("/api/ligas/" + liga + "/pilotos"), managerA,
+            "{\"nombre\":\"Duplicado\",\"nickname\":\"Libre\"}").andExpect(status().isConflict());
+        Long carrera = crearCarrera(managerA, liga, circuito, "Fecha independiente");
+        enviarJson(put(urlCarrera(liga, carrera) + "/participantes"), managerA,
+            "{\"pilotoIds\":[" + pilotoId + "]}")
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.participantes[0].equipo").value(nullValue()));
+
+        enviar(get("/api/ligas/" + liga + "/pilotos"), managerA)
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].equipo").value(nullValue()));
+        mvc.perform(get("/api/public/campeonatos/" + liga + "/posiciones"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].piloto").value("Libre"))
+            .andExpect(jsonPath("$[0].equipo").value(nullValue()));
+        mvc.perform(get("/api/public/pilotos/" + pilotoId))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.equipo").value(nullValue()));
     }
 
     @Test

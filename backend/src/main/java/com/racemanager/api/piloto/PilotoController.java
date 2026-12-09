@@ -27,7 +27,6 @@ import com.racemanager.api.equipo.EquipoRepository;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 /** Alta y listado de pilotos de una liga (gestión). La vista pública está en /api/public. */
@@ -62,20 +61,25 @@ public class PilotoController {
     @Transactional
     public PilotoResponse crear(@PathVariable("ligaId") @P("ligaId") Long ligaId,
             @Valid @RequestBody PilotoRequest solicitud) {
-        Equipo equipo = equipos.findByIdAndLigaId(solicitud.equipoId(), ligaId)
-            .orElseThrow(() -> new SolicitudInvalidaException("El equipo indicado no pertenece a la liga"));
+        Equipo equipo = solicitud.equipoId() == null ? null
+            : equipos.findByIdAndLigaId(solicitud.equipoId(), ligaId)
+                .orElseThrow(() -> new SolicitudInvalidaException("El equipo indicado no pertenece a la liga"));
         String nickname = solicitud.nickname().trim();
-        if (pilotos.existsByEquipoIdAndNicknameIgnoreCase(equipo.getId(), nickname)) {
-            throw new ConflictoException("Ya existe un piloto con ese nickname en el equipo");
+        boolean duplicado = equipo == null
+            ? pilotos.existsByLigaIdAndEquipoIdIsNullAndNicknameIgnoreCase(ligaId, nickname)
+            : pilotos.existsByEquipoIdAndNicknameIgnoreCase(equipo.getId(), nickname);
+        if (duplicado) {
+            throw new ConflictoException("Ya existe un piloto con ese nickname en el equipo o como independiente");
         }
-        Piloto piloto = pilotos.save(new Piloto(equipo.getId(), solicitud.nombre().trim(), nickname));
-        return PilotoResponse.desde(piloto, equipo.getNombre());
+        Piloto piloto = pilotos.save(new Piloto(ligaId, equipo == null ? null : equipo.getId(),
+            solicitud.nombre().trim(), nickname));
+        return PilotoResponse.desde(piloto, equipo == null ? null : equipo.getNombre());
     }
 
     public record PilotoRequest(
         @NotBlank @Size(max = 120) String nombre,
         @NotBlank @Size(max = 80) String nickname,
-        @NotNull Long equipoId) { }
+        Long equipoId) { }
 
     public record PilotoResponse(Long id, String nombre, String nickname, Long equipoId, String equipo) {
         static PilotoResponse desde(Piloto p, String equipo) {
